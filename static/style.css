@@ -1,0 +1,71 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #eef2ff, #e0e7ff);
+    text-align: center;
+    margin: 0;
+}
+
+/* Navbar */
+nav {
+    background-color: #1e3a8a;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Card */
+.container {
+    background: white;
+    width: 60%;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+/* Textarea */
+textarea {
+    width: 90%;
+    padding: 10px;
+}
+
+/* Result colors */
+.real {
+    color: green;
+    font-weight: bold;
+}
+
+.fake {
+    color: red;
+    font-weight: bold;
+}
+
+/* Loader */
+.loader {
+    display: none;
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #2563eb;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: auto;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}

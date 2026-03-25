@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/detector">Detector</a> |
+    <a href="/contact">Contact</a>
+</nav>
+
+<div class="container">
+
+<hr>
+
+<h1>Fake News Detector</h1>
+
+<form method="POST">
+    <textarea name="news" rows="8" placeholder="Paste news here..."></textarea><br><br>
+    <button type="submit">Analyze</button>
+</form>
+
+<div class="loader" id="loader"></div>
+
+{% if result %}
+    <h2 class="{{ 'real' if 'Real' in result else 'fake' }}">
+        {{ result }}
+    </h2>
+{% endif %}
+
+{% if confidence %}
+    <p>Confidence:</p>
+    <progress value="{{ confidence }}" max="100"></progress>
+    <p>{{ confidence }}%</p>
+{% endif %}
+
+<hr>
+
+<!-- Chatbot -->
+<hr>
+
+<h3>Ask AI:</h3>
+
+<input type="text" id="question" placeholder="Ask like: Why is this fake?">
+<button type="button" onclick="answer()">Ask</button>
+
+<p id="answer"></p>
+
+<script>
+
+// ✅ ONE onsubmit only
+document.querySelector("form").onsubmit = function(e) {
+    let news = document.querySelector("textarea").value.trim();
+
+    if (!news) {
+        alert("⚠️ Please enter news before analyzing.");
+        e.preventDefault();
+        return;
+    }
+
+    document.getElementById("loader").style.display = "block";
+}
+
+// Hide loader after reload
+window.onload = function() {
+    document.getElementById("loader").style.display = "none";
+}
+
+function answer() {
+    let q = document.getElementById("question").value.toLowerCase();
+    let news = document.querySelector("textarea").value.toLowerCase();
+    let result = document.querySelector("h2")?.innerText || "";
+
+    if (!q) {
+        document.getElementById("answer").innerText = "⚠️ Enter a question.";
+        return;
+    }
+
+    if (!result) {
+        document.getElementById("answer").innerText = "⚠️ Please analyze news first.";
+        return;
+    }
+
+    if (q.includes("why")) {
+        if (result.toLowerCase().includes("fake")) {
+            document.getElementById("answer").innerText =
+            "🚨 This news may be fake because it contains exaggerated claims or lacks reliable sources.";
+        } else {
+            document.getElementById("answer").innerText =
+            "✅ This news appears real because it follows structured and neutral reporting.";
+        }
+    }
+
+    else if (q.includes("how")) {
+        document.getElementById("answer").innerText =
+        "🤖 The system uses Machine Learning (TF-IDF + Logistic Regression).";
+    }
+
+    else if (q.includes("confidence")) {
+        document.getElementById("answer").innerText =
+        "📊 Confidence shows how sure the model is about its prediction.";
+    }
+
+    else if (q.includes("real")) {
+        document.getElementById("answer").innerText =
+        "✔ Real news comes from trusted sources and factual reporting.";
+    }
+
+    else {
+        document.getElementById("answer").innerText =
+        "ℹ️ Try asking: 'Why is this fake?', 'How does it work?', or 'What is confidence?'";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Contact</h1>
+
+<nav>
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/detector">Detector</a> |
+    <a href="/contact">Contact</a>
+</nav>
+
+<p>Name: M.Prem Kumar</p>
+<p>Email: miriyalaprem9347@gmail.com</p>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Your Name"><br><br>
+    <input type="email" name="email" placeholder="Your Email"><br><br>
+    <textarea name="message" placeholder="Message"></textarea><br><br>
+    <button type="submit">Send</button>
+</form>
+
+<hr>
+<p>© 2026 Fake News Detector</p>
+
+</body>
+</html>
